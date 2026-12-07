@@ -19,7 +19,8 @@ if [ -n "$C" ]; then
   "$C" plugin marketplace add anthropics/claude-plugins-official || fail "marketplace eklenemedi"
   for p in agent-sdk-dev champion-kit claude-security code-modernization \
     code-simplifier feature-dev hookify math-proof plugin-dev \
-    pr-review-toolkit skill-creator; do
+    pr-review-toolkit skill-creator \
+    frontend-design playwright chrome-devtools-mcp modern-web-guidance expo; do
     "$C" plugin install "$p@$M" --scope user || fail "eklenti kurulamadi: $p"
   done
 else
