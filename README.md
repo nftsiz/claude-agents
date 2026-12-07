@@ -20,6 +20,7 @@ Claude Code için kendini geliştirme ajanları, çalışma kuralları ve bulut 
 1. Anthropic'in resmî kataloğundan (`anthropics/claude-plugins-official`) 16 eklenti kurar: ajan içeren 11 eklenti ile web ve mobil için frontend-design, playwright, chrome-devtools-mcp, modern-web-guidance ve expo.
 2. Bu depodaki ajanları `~/.claude/agents/` klasörüne kopyalar.
 3. `CLAUDE.md` kurallarını `~/.claude/CLAUDE.md` içinde işaretli bir bloğa yazar. Sizin kendi satırlarınıza dokunmaz.
+4. Android SDK'yı `/opt/android-sdk` klasörüne kurar (platforms;android-35, build-tools;35.0.0, platform-tools) ve `ANDROID_HOME` değişkenini ayarlar. Google'ın [SDK lisansı](https://developer.android.com/studio/terms) otomatik kabul edilir. Konum `ANDROID_SDK_DIR` ile değiştirilebilir.
 
 Oturumun açılmasını hiçbir zaman engellemez. Hatalar `~/.claude/setup.log` dosyasına yazılır.
 
