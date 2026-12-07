@@ -1,7 +1,7 @@
 #!/bin/bash
 # Claude Code bulut ortami kurulum betigi (nftsiz/claude-agents).
 # 1) Anthropic resmi eklentilerini kurar  2) Bu depodaki ajanlari ve kurallari ~/.claude'a kopyalar
-# 3) Android SDK'yi kurar (platform 35, build-tools 35.0.0, platform-tools).
+# 3) Android SDK'yi kurar (platform 35, build-tools 35.0.0 ve 34.0.0, platform-tools).
 # Oturumun acilmasini asla engellemez; hatalar ~/.claude/setup.log dosyasina yazilir.
 mkdir -p "$HOME/.claude/agents"
 LOG="$HOME/.claude/setup.log"
@@ -29,46 +29,61 @@ else
 fi
 
 # 2) Kendi ajanlarimiz ve kurallarimiz
-A=claude-agents
-if [ ! -d "$A/.claude/agents" ]; then
+# Oturumda bu deponun checkout'u varsa onu kullan (dal ne olursa olsun); yoksa GitHub'dan cek.
+A=""; LOCAL=""
+for d in . claude-agents */; do
+  case "$(git -C "$d" remote get-url origin 2>/dev/null)" in
+    *nftsiz/claude-agents*) [ -d "$d/.claude/agents" ] && A="$d" && LOCAL=1 && break ;;
+  esac
+done
+if [ -z "$A" ]; then
   A="$T/claude-agents"
   git clone -q --depth 1 https://github.com/nftsiz/claude-agents "$A" || fail "depo klonlanamadi"
 fi
 if [ -d "$A/.claude/agents" ]; then
   cp "$A"/.claude/agents/*.md "$HOME/.claude/agents/" || fail "ajanlar kopyalanamadi"
-  # CLAUDE.md: isaretli blogu her seferinde yenile, kullanicinin kendi satirlarina dokunma
+  # CLAUDE.md: isaretli blogu yenile, kullanicinin kendi satirlarina dokunma.
+  # Depo oturumda aciksa kurallar proje duzeyinde yuklenir; blogu yazma (iki kez yuklenmesin).
   U="$HOME/.claude/CLAUDE.md"
   B="<!-- claude-agents:start -->"
   E="<!-- claude-agents:end -->"
   touch "$U"
   awk -v b="$B" -v e="$E" '$0==b{s=1;next} $0==e{s=0;next} !s' "$U" > "$T/u"
-  { cat "$T/u"; echo "$B"; cat "$A/CLAUDE.md"; echo "$E"; } > "$U" || fail "CLAUDE.md yazilamadi"
+  if [ -n "$LOCAL" ]; then cp "$T/u" "$U"
+  else { cat "$T/u"; echo "$B"; cat "$A/CLAUDE.md"; echo "$E"; } > "$U"
+  fi || fail "CLAUDE.md yazilamadi"
 fi
 
 # 3) Android SDK (lisanslar kullanici onayiyla kabul edildi: developer.android.com/studio/terms)
 SDK="${ANDROID_SDK_DIR:-/opt/android-sdk}"
 CLT=commandlinetools-linux-17093898_latest.zip
-if [ ! -d "$SDK/platforms/android-35" ]; then
-  mkdir -p "$SDK/cmdline-tools"
-  if [ ! -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
+PKGS="platforms;android-35 build-tools;35.0.0 build-tools;34.0.0 platform-tools"
+sdk_ok() { for k in $PKGS; do [ -d "$SDK/${k//;//}" ] || return 1; done; }
+if ! sdk_ok; then
+  SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+  if [ ! -x "$SM" ]; then
+    rm -rf "$SDK/cmdline-tools/latest" "$T/clt"; mkdir -p "$SDK/cmdline-tools"
     curl -fsSLo "$T/clt.zip" "https://dl.google.com/android/repository/$CLT" \
       && unzip -q "$T/clt.zip" -d "$T/clt" \
       && mv "$T/clt/cmdline-tools" "$SDK/cmdline-tools/latest" || fail "Android komut satiri araclari kurulamadi"
   fi
-  SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
   if [ -x "$SM" ]; then
-    yes | "$SM" --sdk_root="$SDK" --licenses >/dev/null || true
-    "$SM" --sdk_root="$SDK" "platforms;android-35" "build-tools;35.0.0" "platform-tools" \
-      >"$T/sdk.log" 2>&1 || fail "Android SDK paketleri kurulamadi"
-    grep -v '^\[' "$T/sdk.log" | tail -20
+    yes 2>/dev/null | "$SM" --sdk_root="$SDK" --licenses >"$T/lic.log" 2>&1 \
+      || { fail "Android lisans adimi basarisiz"; tail -5 "$T/lic.log"; }
+    "$SM" --sdk_root="$SDK" $PKGS >"$T/sdk.log" 2>&1 \
+      || { fail "Android SDK paketleri kurulamadi"; grep -v '^\[' "$T/sdk.log" | tail -20; }
+    sdk_ok || fail "Android SDK eksik: $PKGS"
+  else
+    fail "sdkmanager bulunamadi"
   fi
 fi
-if [ -d "$SDK/platforms/android-35" ]; then
-  P='export ANDROID_HOME='"$SDK"'; export ANDROID_SDK_ROOT=$ANDROID_HOME'
-  P="$P"'; export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"'
-  for f in /etc/profile.d/android-sdk.sh "$HOME/.bashrc"; do
-    grep -qs 'ANDROID_HOME=' "$f" || echo "$P" >> "$f" || fail "ortam degiskeni yazilamadi: $f"
-  done
+if sdk_ok; then
+  # .bashrc'nin EN BASINA yaz: "etkilesimli degilse cik" satirindan once (Claude'un kabugu etkilesimsiz)
+  L="export ANDROID_HOME=$SDK ANDROID_SDK_ROOT=$SDK; export PATH=\"\$PATH:\$ANDROID_HOME/cmdline-tools/latest/bin"
+  L="$L:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/build-tools/35.0.0\" # android-sdk"
+  R="$HOME/.bashrc"; touch "$R"
+  grep -v '# android-sdk$' "$R" > "$T/rc"; { echo "$L"; cat "$T/rc"; } > "$R" || fail ".bashrc yazilamadi"
+  echo "$L" > /etc/profile.d/android-sdk.sh 2>/dev/null || true
 fi
 
 echo "== bitti: $ERR hata"

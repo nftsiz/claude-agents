@@ -17,12 +17,12 @@ Claude Code için kendini geliştirme ajanları, çalışma kuralları ve bulut 
 
 ## setup.sh ne yapar
 
-1. Anthropic'in resmî kataloğundan (`anthropics/claude-plugins-official`) 16 eklenti kurar: ajan içeren 11 eklenti ile web ve mobil için frontend-design, playwright, chrome-devtools-mcp, modern-web-guidance ve expo.
+1. Anthropic'in resmî kataloğundan (`anthropics/claude-plugins-official`) 16 eklenti kurar: ajan içeren 10 eklenti, skill-creator ve web ve mobil için frontend-design, playwright, chrome-devtools-mcp, modern-web-guidance ve expo.
 2. Bu depodaki ajanları `~/.claude/agents/` klasörüne kopyalar.
 3. `CLAUDE.md` kurallarını `~/.claude/CLAUDE.md` içinde işaretli bir bloğa yazar. Sizin kendi satırlarınıza dokunmaz.
-4. Android SDK'yı `/opt/android-sdk` klasörüne kurar (platforms;android-35, build-tools;35.0.0, platform-tools) ve `ANDROID_HOME` değişkenini ayarlar. Google'ın [SDK lisansı](https://developer.android.com/studio/terms) otomatik kabul edilir. Konum `ANDROID_SDK_DIR` ile değiştirilebilir.
+4. Android SDK'yı `/opt/android-sdk` klasörüne kurar (platforms;android-35, build-tools;35.0.0 ve 34.0.0, platform-tools; yaklaşık 630 MB). `ANDROID_HOME` ve PATH satırını `~/.bashrc` dosyasının en başına yazar, böylece etkileşimsiz kabuklarda da geçerli olur. Eksik paket varsa her oturumda yeniden dener. Google'ın [SDK lisansı](https://developer.android.com/studio/terms) otomatik kabul edilir. Konum `ANDROID_SDK_DIR` ile değiştirilebilir.
 
-Oturumun açılmasını hiçbir zaman engellemez. Hatalar `~/.claude/setup.log` dosyasına yazılır.
+Oturumda bu deponun checkout'u varsa ajanları oradan alır ve kuralları iki kez yüklememek için `~/.claude/CLAUDE.md` bloğunu yazmaz. Oturumun açılmasını hiçbir zaman engellemez. Hatalar `~/.claude/setup.log` dosyasına yazılır.
 
 ## Kullanım
 
