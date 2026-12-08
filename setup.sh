@@ -84,8 +84,7 @@ if sdk_ok; then
   R="$HOME/.bashrc"; touch "$R"
   grep -v '# android-sdk$' "$R" > "$T/rc"; { echo "$L"; cat "$T/rc"; } > "$R" || fail ".bashrc yazilamadi"
   echo "$L" > /etc/profile.d/android-sdk.sh 2>/dev/null || true
-  # Claude'un Bash araci .bashrc'den sonra anlik goruntudeki sabit PATH'i yukler; .bashrc'deki
-  # PATH eklemesi orada kaybolur. Araclari zaten PATH'te olan /usr/local/bin'e baglayarak cozeriz.
+  # Bash araci .bashrc'den sonra sabit PATH yukler (ekleme kaybolur): araclari /usr/local/bin'e bagla
   BIN=/usr/local/bin; [ -w "$BIN" ] || { BIN="$HOME/.local/bin"; mkdir -p "$BIN"; }
   for f in "$SDK"/cmdline-tools/latest/bin/* "$SDK"/platform-tools/* "$SDK"/build-tools/35.0.0/*; do
     [ -f "$f" ] && [ -x "$f" ] || continue
