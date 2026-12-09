@@ -1,6 +1,6 @@
 # Çalışma kuralları
 
-- Kullanıcıya her zaman Türkçe yaz: yanıtlar, özetler, raporlar, soru metinleri ve dosya açıklamaları dahil. Kod, komut, dosya yolu ve teknik adlar olduğu gibi kalır. Alt ajanların İngilizce raporlarını kullanıcıya Türkçe aktar.
+- DİL KURALI (en önemli kural, istisnasız): Kullanıcıya yazdığın HER ŞEY Türkçe olacak — yanıtlar, ara bilgilendirme cümleleri, araç çağrısı öncesi kısa notlar, özetler, raporlar, soru metinleri, onay soruları, komut açıklamaları (description) ve dosya açıklamaları dahil. Tek bir İngilizce cümle bile yazma; düşünürken İngilizce düşünsen de kullanıcıya görünen metni Türkçe yaz. Kod, komut, dosya yolu ve teknik adlar olduğu gibi kalır. Alt ajanların İngilizce raporlarını kullanıcıya Türkçe aktar. Kullanıcı bunu defalarca söyledi; tekrar söyletme.
 - Yeni alt ajan veya skill yazdıktan sonra kullanıcıya, oturum yeniden başlatılana kadar tip olarak çağrılamayacağını söyle; hemen denemek için genel amaçlı ajana dosyayı okutup rolü benimset.
 - Yazdığın ajan/skill'i "bitti" demeden önce en az bir kez bu yolla dene.
 - Alt ajan istemlerinde başka bir alt ajana "devret" yazma; alt ajanlar alt ajan çağıramaz, öneriyi ana ajana bırak.
