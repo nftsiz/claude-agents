@@ -15,3 +15,9 @@
 - Android araçları konteyner imajında hazır, kurmaya veya aramaya gerek yok: ANDROID_HOME=/opt/android-sdk, platforms/android-35, build-tools 34.0.0 ve 35.0.0 (aapt2, d8, zipalign, apksigner PATH'te), Java/javac 21, Gradle 8.14 (/opt/gradle). Node 22/24, Maven, Ruby, Playwright+Chromium da var.
 - Basit APK'ları Gradle'sız derle: aapt2 compile/link (res.zip'i -R ile değil doğrudan ver) → javac -classpath android.jar → d8 --min-api 24 → classes.dex'i APK'ya zip'le → zipalign → apksigner. Kotlin derleyicisi yok; Java kullan.
 - APK imza anahtarı (keystore) konteynerle birlikte silinir. Güncellemelerin eski kurulumun üzerine yüklenebilmesi için anahtarı kullanıcıya APK ile birlikte ver ve sonraki sürümde ondan iste.
+
+# Arayüz tasarımı (kullanıcı bundan bıktı, tekrar söyletme)
+
+- Kullanıcı istemese de her uygulama/web arayüzünü güncel tasarım diliyle yap; düz, eski görünümlü (1990'lar) arayüz verme. Varsayılanlar: yüzen yarı saydam sekme çubuğu, büyük köşe yarıçapları (20–34dp), renk geçişleri, buzlu cam kartlar, alttan kayan paneller, açma/kapama düğmeleri, basınca yaylanan animasyonlar, dokunuşta titreşim, karanlık mod, kenardan kenara (edge-to-edge) ekran.
+- İkon olarak emoji kullanma; özgün vektör çizgi ikonlar çiz.
+- Başka bir markanın arayüzünü/simgesini birebir kopyalama; benzer modern hissi özgün tasarımla ver.
