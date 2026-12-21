@@ -20,5 +20,6 @@
 # Arayüz tasarımı (kullanıcı bundan bıktı, tekrar söyletme)
 
 - Kullanıcı istemese de her uygulama/web arayüzünü güncel tasarım diliyle yap; düz, eski görünümlü (1990'lar) arayüz verme. Varsayılanlar: yüzen yarı saydam sekme çubuğu, büyük köşe yarıçapları (20–34dp), renk geçişleri, buzlu cam kartlar, alttan kayan paneller, açma/kapama düğmeleri, basınca yaylanan animasyonlar, dokunuşta titreşim, karanlık mod, kenardan kenara (edge-to-edge) ekran.
+- ORTALAMA KURALI: Kullanıcı aksini söylemedikçe her şeyi ortalı yap — logolar, ikonlar, profil fotoğrafları, rozetler ve sayılar (bildirim sayısı dahil, eğik/kaymış değil düz ve tam ortada), düğme içerikleri, boş durum ekranları, tek başına duran görseller. Teslimden önce ekran görüntüsünde ve ölçerek (kenar boşlukları eşit mi) doğrula. Tekrar söyletme.
 - İkon olarak emoji kullanma; özgün vektör çizgi ikonlar çiz.
 - Başka bir markanın arayüzünü/simgesini birebir kopyalama; benzer modern hissi özgün tasarımla ver.
